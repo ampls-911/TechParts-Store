@@ -1,0 +1,27 @@
+# Maven build output
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Credentials backup — never commit
+src/main/resources/application.properties.backup
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Nested git repo (separate project)
+Tech-Parts/
+
+# Logs
+*.log
+logs/

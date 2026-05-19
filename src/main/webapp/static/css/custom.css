@@ -1,0 +1,179 @@
+/* ============================================================
+   TechParts Store — Custom Stylesheet
+   Supplements Bootstrap 5.3 with project-specific overrides.
+   ============================================================ */
+
+/* ── Global ──────────────────────────────────────────────────── */
+:root {
+    --tp-primary:   #0d6efd;
+    --tp-dark:      #1a1a2e;
+    --tp-surface:   #f8f9fa;
+    --tp-radius:    0.5rem;
+    --tp-shadow:    0 2px 12px rgba(0,0,0,.08);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--tp-surface);
+    color: #212529;
+}
+
+/* ── Navbar ──────────────────────────────────────────────────── */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: -.5px;
+}
+
+/* ── Hero Banner ─────────────────────────────────────────────── */
+.hero-banner {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+    padding: 4rem 0;
+}
+
+/* ── Product Cards ───────────────────────────────────────────── */
+.product-card {
+    border-radius: var(--tp-radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+
+.product-card .card-img-top {
+    border-radius: var(--tp-radius) var(--tp-radius) 0 0;
+}
+
+/* ── Category Cards ──────────────────────────────────────────── */
+.category-card {
+    border-radius: var(--tp-radius);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.1) !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+    border-radius: var(--tp-radius);
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--tp-primary);
+}
+
+/* ── Forms ───────────────────────────────────────────────────── */
+.form-control,
+.form-select {
+    border-radius: var(--tp-radius);
+    border-color: #dee2e6;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--tp-primary);
+    box-shadow: 0 0 0 3px rgba(13,110,253,.15);
+}
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.card {
+    border-radius: var(--tp-radius);
+}
+
+/* ── Admin Sidebar ───────────────────────────────────────────── */
+.sidebar {
+    flex-shrink: 0;
+}
+
+.sidebar .nav-link {
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar .nav-link:hover:not(.active) {
+    background-color: rgba(255,255,255,.1);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--tp-primary);
+}
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.badge {
+    border-radius: 0.35rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+/* ── Tables ──────────────────────────────────────────────────── */
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+/* ── Breadcrumb ──────────────────────────────────────────────── */
+.breadcrumb {
+    font-size: .875rem;
+}
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+.alert {
+    border-radius: var(--tp-radius);
+    border: none;
+}
+
+/* ── Pagination ──────────────────────────────────────────────── */
+.page-link {
+    border-radius: var(--tp-radius) !important;
+    margin: 0 2px;
+    font-weight: 500;
+}
+
+/* ── Price display ───────────────────────────────────────────── */
+.text-primary {
+    color: var(--tp-primary) !important;
+}
+
+/* ── Stock badges color-coding ───────────────────────────────── */
+.stock-ok     { color: #198754; font-weight: 600; }
+.stock-low    { color: #ffc107; font-weight: 600; }
+.stock-out    { color: #dc3545; font-weight: 600; }
+
+/* ── Footer ──────────────────────────────────────────────────── */
+footer a {
+    transition: color 0.15s ease;
+}
+
+footer a:hover {
+    color: #fff !important;
+}
+
+/* ── Utilities ───────────────────────────────────────────────── */
+.cursor-pointer { cursor: pointer; }
+
+.rounded-circle-sm {
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Responsive tweaks ───────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero-banner h1 {
+        font-size: 2rem;
+    }
+    .sidebar {
+        display: none !important;
+    }
+}
