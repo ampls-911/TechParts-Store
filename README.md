@@ -5,6 +5,20 @@
 An e-commerce web application for computer parts, built with **Spring Boot 3, Spring Security, JSP and MongoDB**.
 Customers browse and buy; administrators manage the catalog, the orders and the customers.
 
+## Demo
+
+**Shopping:** categories, filters, search, product page, cart
+
+![Browsing the shop and adding products to the cart](docs/shopping.gif)
+
+**Checkout:** form validation, order confirmation, PDF invoice
+
+![Checkout and PDF invoice](docs/checkout.gif)
+
+**Administration:** dashboard, order status, products, customers
+
+![Admin panel](docs/admin.gif)
+
 ## Features
 
 **Customers**
