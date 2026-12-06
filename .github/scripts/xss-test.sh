@@ -50,8 +50,10 @@ expect "$BASE/admin/dashboard" "<script>alert(5)</script>" "&lt;script&gt;alert(
 
 echo "== Normal pages still work"
 for p in / /shop /auth/login /auth/register; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE$p"); echo "$p: HTTP $code"
-  [ "$code" = 200 ] || fail=1
+  body=$(curl -s -w '\n%{http_code}' "$BASE$p" || true); code=${body##*$'\n'}
+  complete=$(grep -q '</html>' <<<"$body" && echo "complete" || echo "TRUNCATED")
+  echo "$p: HTTP $code, page $complete"
+  [ "$code" = 200 ] && [ "$complete" = complete ] || fail=1
 done
 
 exit $fail
