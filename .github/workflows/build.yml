@@ -40,4 +40,4 @@ jobs:
 
       - name: App log
         if: always()
-        run: tail -n 100 app.log
+        run: grep -E "ERROR|Exception|Caused by" app.log | grep -v "^\s*at " | head -40 || true

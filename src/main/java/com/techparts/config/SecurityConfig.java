@@ -38,9 +38,9 @@ public class SecurityConfig {
             .authenticationProvider(authenticationProvider())
 
             .authorizeHttpRequests(auth -> auth
-                // Internal forwards to the JSP views and error pages: the original request
+                // Internal forwards and includes of the JSP views, and error pages: the original request
                 // was already authorized, so the forward itself does not need a check
-                .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
+                .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.INCLUDE, DispatcherType.ERROR).permitAll()
 
                 // ── Fully public — no login needed ─────────────────────────
                 .requestMatchers(
