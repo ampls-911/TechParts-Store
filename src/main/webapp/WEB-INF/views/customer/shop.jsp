@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="Shop — TechParts Store" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -28,14 +29,14 @@
                     <!-- Category filter -->
                     <h6 class="fw-semibold mb-2 small text-uppercase text-muted">Categories</h6>
                     <div class="d-flex flex-column gap-1 mb-3">
-                        <a href="${pageContext.request.contextPath}/shop${not empty search ? '?search='.concat(search) : ''}"
+                        <a href="${pageContext.request.contextPath}/shop${fn:escapeXml(not empty search ? '?search='.concat(search) : '')}"
                            class="text-decoration-none small ${selectedCategoryId == null ? 'fw-bold text-primary' : 'text-secondary'}">
                             All Categories
                         </a>
                         <c:forEach var="cat" items="${allCategories}">
-                            <a href="${pageContext.request.contextPath}/shop?categoryId=${cat.id}${not empty search ? '&search='.concat(search) : ''}"
+                            <a href="${pageContext.request.contextPath}/shop?categoryId=${cat.id}${fn:escapeXml(not empty search ? '&search='.concat(search) : '')}"
                                class="text-decoration-none small ${selectedCategoryId == cat.id ? 'fw-bold text-primary' : 'text-secondary'}">
-                                <i class="bi bi-chevron-right me-1" style="font-size:.7rem"></i>${cat.name}
+                                <i class="bi bi-chevron-right me-1" style="font-size:.7rem"></i>${fn:escapeXml(cat.name)}
                             </a>
                         </c:forEach>
                     </div>
@@ -46,11 +47,11 @@
                     <h6 class="fw-semibold mb-2 small text-uppercase text-muted">Search</h6>
                     <form action="${pageContext.request.contextPath}/shop" method="get">
                         <c:if test="${selectedCategoryId != null}">
-                            <input type="hidden" name="categoryId" value="${selectedCategoryId}"/>
+                            <input type="hidden" name="categoryId" value="${fn:escapeXml(selectedCategoryId)}"/>
                         </c:if>
                         <div class="input-group input-group-sm">
                             <input type="text" class="form-control" name="search"
-                                   placeholder="Keyword..." value="${search}">
+                                   placeholder="Keyword..." value="${fn:escapeXml(search)}">
                             <button class="btn btn-primary btn-sm" type="submit">
                                 <i class="bi bi-search"></i>
                             </button>
@@ -77,8 +78,8 @@
                     <span class="text-muted small">${totalItems} product(s) found</span>
                     <c:if test="${not empty search}">
                         <span class="badge bg-info text-dark ms-2">
-                            Search: "${search}"
-                            <a href="${pageContext.request.contextPath}/shop${selectedCategoryId != null ? '?categoryId='.concat(selectedCategoryId) : ''}"
+                            Search: "${fn:escapeXml(search)}"
+                            <a href="${pageContext.request.contextPath}/shop${fn:escapeXml(selectedCategoryId != null ? '?categoryId='.concat(selectedCategoryId) : '')}"
                                class="text-dark ms-1 text-decoration-none">&times;</a>
                         </span>
                     </c:if>
@@ -86,8 +87,8 @@
                         <c:forEach var="cat" items="${allCategories}">
                             <c:if test="${cat.id == selectedCategoryId}">
                                 <span class="badge bg-secondary ms-2">
-                                    ${cat.name}
-                                    <a href="${pageContext.request.contextPath}/shop${not empty search ? '?search='.concat(search) : ''}"
+                                    ${fn:escapeXml(cat.name)}
+                                    <a href="${pageContext.request.contextPath}/shop${fn:escapeXml(not empty search ? '?search='.concat(search) : '')}"
                                        class="text-white ms-1 text-decoration-none">&times;</a>
                                 </span>
                             </c:if>
@@ -112,17 +113,17 @@
                             <div class="col-sm-6 col-xl-4">
                                 <div class="card h-100 border-0 shadow-sm product-card">
                                     <a href="${pageContext.request.contextPath}/product/${product.id}">
-                                        <img src="${product.imageUrl}" class="card-img-top"
-                                             alt="${product.name}"
+                                        <img src="${fn:escapeXml(product.imageUrl)}" class="card-img-top"
+                                             alt="${fn:escapeXml(product.name)}"
                                              style="height:170px; object-fit:cover;">
                                     </a>
                                     <div class="card-body d-flex flex-column">
                                         <small class="text-muted text-uppercase fw-semibold mb-1" style="font-size:.65rem">
-                                            ${product.brand} &bull; ${product.category.name}
+                                            ${fn:escapeXml(product.brand)} &bull; ${fn:escapeXml(product.category.name)}
                                         </small>
                                         <h6 class="card-title fw-bold small">
                                             <a href="${pageContext.request.contextPath}/product/${product.id}"
-                                               class="text-decoration-none text-dark">${product.name}</a>
+                                               class="text-decoration-none text-dark">${fn:escapeXml(product.name)}</a>
                                         </h6>
                                         <div class="mt-auto">
                                             <div class="d-flex justify-content-between align-items-center">
@@ -170,21 +171,21 @@
                             <ul class="pagination justify-content-center">
                                 <li class="page-item ${!hasPrevious ? 'disabled' : ''}">
                                     <a class="page-link"
-                                       href="${pageContext.request.contextPath}/shop?page=${currentPage - 1}${not empty search ? '&search='.concat(search) : ''}${selectedCategoryId != null ? '&categoryId='.concat(selectedCategoryId) : ''}">
+                                       href="${pageContext.request.contextPath}/shop?page=${currentPage - 1}${fn:escapeXml(not empty search ? '&search='.concat(search) : '')}${fn:escapeXml(selectedCategoryId != null ? '&categoryId='.concat(selectedCategoryId) : '')}">
                                         <i class="bi bi-chevron-left"></i>
                                     </a>
                                 </li>
                                 <c:forEach begin="0" end="${totalPages - 1}" var="i">
                                     <li class="page-item ${i == currentPage ? 'active' : ''}">
                                         <a class="page-link"
-                                           href="${pageContext.request.contextPath}/shop?page=${i}${not empty search ? '&search='.concat(search) : ''}${selectedCategoryId != null ? '&categoryId='.concat(selectedCategoryId) : ''}">
+                                           href="${pageContext.request.contextPath}/shop?page=${i}${fn:escapeXml(not empty search ? '&search='.concat(search) : '')}${fn:escapeXml(selectedCategoryId != null ? '&categoryId='.concat(selectedCategoryId) : '')}">
                                             ${i + 1}
                                         </a>
                                     </li>
                                 </c:forEach>
                                 <li class="page-item ${!hasNext ? 'disabled' : ''}">
                                     <a class="page-link"
-                                       href="${pageContext.request.contextPath}/shop?page=${currentPage + 1}${not empty search ? '&search='.concat(search) : ''}${selectedCategoryId != null ? '&categoryId='.concat(selectedCategoryId) : ''}">
+                                       href="${pageContext.request.contextPath}/shop?page=${currentPage + 1}${fn:escapeXml(not empty search ? '&search='.concat(search) : '')}${fn:escapeXml(selectedCategoryId != null ? '&categoryId='.concat(selectedCategoryId) : '')}">
                                         <i class="bi bi-chevron-right"></i>
                                     </a>
                                 </li>

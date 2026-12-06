@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +29,7 @@
         <!-- Flash messages -->
         <c:if test="${not empty successMessage}">
             <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle me-2"></i>${successMessage}
+                <i class="bi bi-check-circle me-2"></i>${fn:escapeXml(successMessage)}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         </c:if>
@@ -55,16 +56,16 @@
                                 <tr>
                                     <td class="ps-3 text-muted small">${product.id}</td>
                                     <td>
-                                        <img src="${product.imageUrl}" alt="${product.name}"
+                                        <img src="${fn:escapeXml(product.imageUrl)}" alt="${fn:escapeXml(product.name)}"
                                              style="width:45px;height:45px;object-fit:cover;" class="rounded">
                                     </td>
                                     <td>
-                                        <div class="fw-semibold small">${product.name}</div>
-                                        <small class="text-muted">${product.model}</small>
+                                        <div class="fw-semibold small">${fn:escapeXml(product.name)}</div>
+                                        <small class="text-muted">${fn:escapeXml(product.model)}</small>
                                     </td>
-                                    <td class="small">${product.brand}</td>
+                                    <td class="small">${fn:escapeXml(product.brand)}</td>
                                     <td>
-                                        <span class="badge bg-secondary">${product.category.name}</span>
+                                        <span class="badge bg-secondary">${fn:escapeXml(product.category.name)}</span>
                                     </td>
                                     <td class="fw-semibold small">
                                         <fmt:formatNumber value="${product.price}" pattern="#,##0.000"/> DT

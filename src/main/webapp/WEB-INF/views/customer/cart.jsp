@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="My Cart — TechParts Store" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -51,17 +52,17 @@
                                                 <!-- Thumbnail + name -->
                                                 <td class="ps-3">
                                                     <div class="d-flex align-items-center gap-3">
-                                                        <img src="${item.productImageUrl}"
-                                                             alt="${item.productName}"
+                                                        <img src="${fn:escapeXml(item.productImageUrl)}"
+                                                             alt="${fn:escapeXml(item.productName)}"
                                                              style="width:60px;height:60px;object-fit:cover;"
                                                              class="rounded">
                                                         <div>
                                                             <a href="${pageContext.request.contextPath}/product/${item.productId}"
                                                                class="text-decoration-none text-dark fw-semibold small">
-                                                                ${item.productName}
+                                                                ${fn:escapeXml(item.productName)}
                                                             </a>
                                                             <br>
-                                                            <small class="text-muted">${item.productBrand}</small>
+                                                            <small class="text-muted">${fn:escapeXml(item.productBrand)}</small>
                                                         </div>
                                                     </div>
                                                 </td>

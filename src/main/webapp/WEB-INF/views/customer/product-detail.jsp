@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="${product.name} — TechParts Store" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -14,10 +15,10 @@
             <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/shop">Shop</a></li>
             <li class="breadcrumb-item">
                 <a href="${pageContext.request.contextPath}/shop?categoryId=${product.category.id}">
-                    ${product.category.name}
+                    ${fn:escapeXml(product.category.name)}
                 </a>
             </li>
-            <li class="breadcrumb-item active">${product.name}</li>
+            <li class="breadcrumb-item active">${fn:escapeXml(product.name)}</li>
         </ol>
     </nav>
 
@@ -27,7 +28,7 @@
         <!-- Product image -->
         <div class="col-md-5">
             <div class="card border-0 shadow-sm overflow-hidden">
-                <img src="${product.imageUrl}" alt="${product.name}"
+                <img src="${fn:escapeXml(product.imageUrl)}" alt="${fn:escapeXml(product.name)}"
                      class="img-fluid" style="height:380px; object-fit:cover;">
             </div>
         </div>
@@ -35,12 +36,12 @@
         <!-- Product details -->
         <div class="col-md-7">
             <small class="text-muted text-uppercase fw-semibold" style="font-size:.75rem">
-                ${product.brand} &bull;
+                ${fn:escapeXml(product.brand)} &bull;
                 <a href="${pageContext.request.contextPath}/shop?categoryId=${product.category.id}"
-                   class="text-muted text-decoration-none">${product.category.name}</a>
+                   class="text-muted text-decoration-none">${fn:escapeXml(product.category.name)}</a>
             </small>
-            <h1 class="h2 fw-bold mt-1 mb-2">${product.name}</h1>
-            <p class="text-muted small mb-3">Model: <strong>${product.model}</strong></p>
+            <h1 class="h2 fw-bold mt-1 mb-2">${fn:escapeXml(product.name)}</h1>
+            <p class="text-muted small mb-3">Model: <strong>${fn:escapeXml(product.model)}</strong></p>
 
             <!-- Stock badge -->
             <c:choose>
@@ -65,7 +66,7 @@
             </div>
 
             <!-- Description -->
-            <p class="text-muted">${product.description}</p>
+            <p class="text-muted">${fn:escapeXml(product.description)}</p>
 
             <!-- Add to cart form -->
             <c:if test="${product.stockQuantity > 0}">
@@ -102,9 +103,9 @@
                 <div class="card-body">
                     <h6 class="fw-bold mb-3">Quick Specs</h6>
                     <table class="table table-sm table-borderless mb-0">
-                        <tr><td class="text-muted fw-semibold small" style="width:40%">Brand</td><td class="small">${product.brand}</td></tr>
-                        <tr><td class="text-muted fw-semibold small">Model</td><td class="small">${product.model}</td></tr>
-                        <tr><td class="text-muted fw-semibold small">Category</td><td class="small">${product.category.name}</td></tr>
+                        <tr><td class="text-muted fw-semibold small" style="width:40%">Brand</td><td class="small">${fn:escapeXml(product.brand)}</td></tr>
+                        <tr><td class="text-muted fw-semibold small">Model</td><td class="small">${fn:escapeXml(product.model)}</td></tr>
+                        <tr><td class="text-muted fw-semibold small">Category</td><td class="small">${fn:escapeXml(product.category.name)}</td></tr>
                         <tr><td class="text-muted fw-semibold small">Price</td>
                             <td class="small fw-bold text-primary">
                                 <fmt:formatNumber value="${product.price}" pattern="#,##0.000"/> DT
@@ -124,14 +125,14 @@
                 <div class="col-sm-6 col-lg-3">
                     <div class="card h-100 border-0 shadow-sm product-card">
                         <a href="${pageContext.request.contextPath}/product/${rp.id}">
-                            <img src="${rp.imageUrl}" alt="${rp.name}" class="card-img-top"
+                            <img src="${fn:escapeXml(rp.imageUrl)}" alt="${fn:escapeXml(rp.name)}" class="card-img-top"
                                  style="height:150px; object-fit:cover;">
                         </a>
                         <div class="card-body">
-                            <small class="text-muted text-uppercase fw-semibold" style="font-size:.65rem">${rp.brand}</small>
+                            <small class="text-muted text-uppercase fw-semibold" style="font-size:.65rem">${fn:escapeXml(rp.brand)}</small>
                             <h6 class="card-title small fw-bold mt-1">
                                 <a href="${pageContext.request.contextPath}/product/${rp.id}"
-                                   class="text-decoration-none text-dark">${rp.name}</a>
+                                   class="text-decoration-none text-dark">${fn:escapeXml(rp.name)}</a>
                             </h6>
                             <div class="d-flex justify-content-between align-items-center mt-2">
                                 <span class="fw-bold text-primary small">

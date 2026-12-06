@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="Order Confirmed — TechParts Store" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -44,7 +45,7 @@
                         </div>
                         <div class="col-sm-6">
                             <h6 class="text-muted fw-semibold small text-uppercase mb-1">Shipping To</h6>
-                            <p class="mb-0 fw-semibold">${order.shippingAddress}</p>
+                            <p class="mb-0 fw-semibold">${fn:escapeXml(order.shippingAddress)}</p>
                         </div>
                     </div>
 
@@ -55,10 +56,10 @@
                             <li class="list-group-item px-0">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="d-flex align-items-center gap-3">
-                                        <img src="${item.productImageUrl}" alt="${item.productName}"
+                                        <img src="${fn:escapeXml(item.productImageUrl)}" alt="${fn:escapeXml(item.productName)}"
                                              style="width:50px;height:50px;object-fit:cover;" class="rounded">
                                         <div>
-                                            <div class="fw-semibold">${item.productName}</div>
+                                            <div class="fw-semibold">${fn:escapeXml(item.productName)}</div>
                                             <small class="text-muted">
                                                 ${item.quantity} ×
                                                 <fmt:formatNumber value="${item.priceAtPurchase}" pattern="#,##0.000"/> DT

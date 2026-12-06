@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="My Orders — TechParts Store" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -68,10 +69,10 @@
                                 <c:forEach var="item" items="${order.items}">
                                     <div class="col-auto">
                                         <div class="d-flex align-items-center gap-2">
-                                            <img src="${item.productImageUrl}" alt="${item.productName}"
+                                            <img src="${fn:escapeXml(item.productImageUrl)}" alt="${fn:escapeXml(item.productName)}"
                                                  style="width:45px;height:45px;object-fit:cover;" class="rounded border">
                                             <div>
-                                                <div class="small fw-semibold">${item.productName}</div>
+                                                <div class="small fw-semibold">${fn:escapeXml(item.productName)}</div>
                                                 <small class="text-muted">
                                                     Qty: ${item.quantity} ·
                                                     <fmt:formatNumber value="${item.priceAtPurchase}" pattern="#,##0.000"/> DT / unité
@@ -83,7 +84,7 @@
                             </div>
                             <div class="mt-3 d-flex justify-content-between align-items-center">
                                 <small class="text-muted">
-                                    <i class="bi bi-geo-alt me-1"></i>${order.shippingAddress}
+                                    <i class="bi bi-geo-alt me-1"></i>${fn:escapeXml(order.shippingAddress)}
                                 </small>
                                 <a href="${pageContext.request.contextPath}/orders/${order.id}/pdf"
                                    class="btn btn-sm btn-outline-success">

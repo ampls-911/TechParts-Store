@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <footer class="bg-dark text-light pt-5 pb-3 mt-5">
     <div class="container">
@@ -25,7 +26,7 @@
                         <li class="mb-1">
                             <a href="${pageContext.request.contextPath}/shop?categoryId=${cat.id}"
                                class="text-decoration-none text-secondary">
-                                ${cat.name}
+                                ${fn:escapeXml(cat.name)}
                             </a>
                         </li>
                     </c:forEach>

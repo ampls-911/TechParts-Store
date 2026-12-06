@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="TechParts Store — Premium Computer Components" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -68,10 +69,10 @@
                     <a href="${pageContext.request.contextPath}/shop?categoryId=${cat.id}"
                        class="text-decoration-none">
                         <div class="card h-100 border-0 shadow-sm category-card text-center p-3">
-                            <img src="${cat.imageUrl}" alt="${cat.name}"
+                            <img src="${fn:escapeXml(cat.imageUrl)}" alt="${fn:escapeXml(cat.name)}"
                                  class="card-img-top rounded mb-2"
                                  style="height:120px; object-fit:cover;">
-                            <h6 class="fw-semibold mb-0 text-dark">${cat.name}</h6>
+                            <h6 class="fw-semibold mb-0 text-dark">${fn:escapeXml(cat.name)}</h6>
                             <small class="text-muted">Browse <i class="bi bi-arrow-right"></i></small>
                         </div>
                     </a>
@@ -96,8 +97,8 @@
                 <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm product-card">
                         <div class="position-relative">
-                            <img src="${product.imageUrl}" class="card-img-top"
-                                 alt="${product.name}"
+                            <img src="${fn:escapeXml(product.imageUrl)}" class="card-img-top"
+                                 alt="${fn:escapeXml(product.name)}"
                                  style="height:200px; object-fit:cover;">
                             <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
                                 Featured
@@ -105,9 +106,9 @@
                         </div>
                         <div class="card-body d-flex flex-column">
                             <small class="text-muted text-uppercase fw-semibold mb-1" style="font-size:.7rem">
-                                ${product.brand}
+                                ${fn:escapeXml(product.brand)}
                             </small>
-                            <h6 class="card-title fw-bold">${product.name}</h6>
+                            <h6 class="card-title fw-bold">${fn:escapeXml(product.name)}</h6>
                             <p class="card-text text-muted small flex-grow-1">
                                 <c:out value="${product.description.length() > 80
                                     ? product.description.substring(0,80).concat('…')

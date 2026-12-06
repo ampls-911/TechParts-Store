@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,13 +23,13 @@
         <!-- Flash messages -->
         <c:if test="${not empty successMessage}">
             <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle me-2"></i>${successMessage}
+                <i class="bi bi-check-circle me-2"></i>${fn:escapeXml(successMessage)}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         </c:if>
         <c:if test="${not empty errorMessage}">
             <div class="alert alert-danger alert-dismissible fade show">
-                <i class="bi bi-exclamation-triangle me-2"></i>${errorMessage}
+                <i class="bi bi-exclamation-triangle me-2"></i>${fn:escapeXml(errorMessage)}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         </c:if>
@@ -72,8 +73,8 @@
                                         <tr>
                                             <td class="ps-3 fw-bold">#${order.id}</td>
                                             <td>
-                                                <div class="fw-semibold small">${order.customerFirstName} ${order.customerLastName}</div>
-                                                <small class="text-muted">${order.customerEmail}</small>
+                                                <div class="fw-semibold small">${fn:escapeXml(order.customerFirstName)} ${fn:escapeXml(order.customerLastName)}</div>
+                                                <small class="text-muted">${fn:escapeXml(order.customerEmail)}</small>
                                             </td>
                                             <td class="small">
                                                 ${order.orderDate}

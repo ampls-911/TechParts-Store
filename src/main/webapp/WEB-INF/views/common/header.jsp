@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,7 +46,7 @@
                                 <li>
                                     <a class="dropdown-item"
                                        href="${pageContext.request.contextPath}/shop?categoryId=${cat.id}">
-                                        ${cat.name}
+                                        ${fn:escapeXml(cat.name)}
                                     </a>
                                 </li>
                             </c:forEach>
@@ -58,7 +59,7 @@
             <form class="d-flex me-3" action="${pageContext.request.contextPath}/shop" method="get">
                 <div class="input-group">
                     <input class="form-control form-control-sm" type="search" name="search"
-                           placeholder="Search products..." value="${search}"
+                           placeholder="Search products..." value="${fn:escapeXml(search)}"
                            style="min-width:200px;">
                     <button class="btn btn-primary btn-sm" type="submit">
                         <i class="bi bi-search"></i>
@@ -135,13 +136,13 @@
 <!-- Flash messages -->
 <c:if test="${not empty successMessage}">
     <div class="alert alert-success alert-dismissible fade show m-0 rounded-0" role="alert">
-        <div class="container"><i class="bi bi-check-circle me-2"></i>${successMessage}</div>
+        <div class="container"><i class="bi bi-check-circle me-2"></i>${fn:escapeXml(successMessage)}</div>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 </c:if>
 <c:if test="${not empty cartMessage}">
     <div class="alert alert-info alert-dismissible fade show m-0 rounded-0" role="alert">
-        <div class="container"><i class="bi bi-cart-check me-2"></i>${cartMessage}</div>
+        <div class="container"><i class="bi bi-cart-check me-2"></i>${fn:escapeXml(cartMessage)}</div>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 </c:if>

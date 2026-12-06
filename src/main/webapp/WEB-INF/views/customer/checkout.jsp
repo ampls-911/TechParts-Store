@@ -2,6 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <c:set var="pageTitle" value="Checkout — TechParts Store" scope="request"/>
 <jsp:include page="/WEB-INF/views/common/header.jsp"/>
@@ -21,7 +22,7 @@
     <!-- Stock error -->
     <c:if test="${not empty stockError}">
         <div class="alert alert-danger">
-            <i class="bi bi-exclamation-triangle me-2"></i><strong>Order failed:</strong> ${stockError}
+            <i class="bi bi-exclamation-triangle me-2"></i><strong>Order failed:</strong> ${fn:escapeXml(stockError)}
         </div>
     </c:if>
 
@@ -98,10 +99,10 @@
                             <li class="list-group-item">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="d-flex align-items-center gap-2">
-                                        <img src="${item.productImageUrl}" alt="${item.productName}"
+                                        <img src="${fn:escapeXml(item.productImageUrl)}" alt="${fn:escapeXml(item.productName)}"
                                              style="width:40px;height:40px;object-fit:cover;" class="rounded">
                                         <div>
-                                            <div class="small fw-semibold">${item.productName}</div>
+                                            <div class="small fw-semibold">${fn:escapeXml(item.productName)}</div>
                                             <small class="text-muted">Qté: ${item.quantity}</small>
                                         </div>
                                     </div>

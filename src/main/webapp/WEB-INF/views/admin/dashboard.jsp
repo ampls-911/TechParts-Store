@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,7 +116,7 @@
                                     <c:forEach var="order" items="${recentOrders}">
                                         <tr>
                                             <td class="ps-3 fw-semibold">#${order.id}</td>
-                                            <td>${order.customerFirstName} ${order.customerLastName}</td>
+                                            <td>${fn:escapeXml(order.customerFirstName)} ${fn:escapeXml(order.customerLastName)}</td>
                                             <td>
                                                 ${order.orderDate}
                                             </td>

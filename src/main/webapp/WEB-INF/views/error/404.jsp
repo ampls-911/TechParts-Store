@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,7 @@
 <div class="text-center">
     <h1 class="display-1 fw-bold text-primary">404</h1>
     <h2 class="mb-3">Page Not Found</h2>
-    <p class="text-muted mb-4">${errorMessage}</p>
+    <p class="text-muted mb-4">${fn:escapeXml(errorMessage)}</p>
     <a href="${pageContext.request.contextPath}/" class="btn btn-primary">Back to Home</a>
 </div>
 </body>

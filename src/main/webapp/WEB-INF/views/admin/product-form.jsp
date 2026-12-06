@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,7 +93,7 @@
                                         cssErrorClass="form-select is-invalid">
                                 <form:option value="" label="— Select —"/>
                                 <c:forEach var="cat" items="${categories}">
-                                    <form:option value="${cat.id}" label="${cat.name}"/>
+                                    <form:option value="${cat.id}" label="${fn:escapeXml(cat.name)}"/>
                                 </c:forEach>
                             </form:select>
                             <form:errors path="categoryId" cssClass="invalid-feedback"/>

@@ -1,6 +1,7 @@
 package com.techparts.config;
 
 import com.techparts.service.UserService;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -37,6 +38,10 @@ public class SecurityConfig {
             .authenticationProvider(authenticationProvider())
 
             .authorizeHttpRequests(auth -> auth
+                // Internal forwards to the JSP views and error pages: the original request
+                // was already authorized, so the forward itself does not need a check
+                .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
+
                 // ── Fully public — no login needed ─────────────────────────
                 .requestMatchers(
                     "/",
@@ -44,8 +49,7 @@ public class SecurityConfig {
                     "/shop/**",
                     "/product/**",
                     "/auth/**",
-                    "/static/**",
-                    "/WEB-INF/**"
+                    "/static/**"
                 ).permitAll()
 
                 // ── Requires login ──────────────────────────────────────────

@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -374,7 +375,7 @@
         <c:if test="${not empty successMessage}">
             <div class="alert-success-bar">
                 <i class="bi bi-check-circle-fill"></i>
-                ${successMessage}
+                ${fn:escapeXml(successMessage)}
             </div>
         </c:if>
 
@@ -386,7 +387,7 @@
                 <label for="email" class="form-label">Email address</label>
                 <input type="email" id="email" name="email" class="form-control"
                        placeholder="you@example.com" required autofocus
-                       value="${param.email}">
+                       value="${fn:escapeXml(param.email)}">
             </div>
 
             <div class="mb-4">

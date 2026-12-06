@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,22 +49,22 @@
                                     <%-- Each row: [userId, firstName, lastName, email, phone, orderCount] --%>
                                     <c:forEach var="row" items="${customerRows}">
                                         <tr>
-                                            <td class="ps-3 text-muted small">${row[0]}</td>
+                                            <td class="ps-3 text-muted small">${fn:escapeXml(row[0])}</td>
                                             <td>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div class="rounded-circle bg-primary bg-opacity-10 text-primary
                                                                  d-flex align-items-center justify-content-center"
                                                          style="width:36px;height:36px;font-size:.8rem;font-weight:600">
-                                                        ${row[1].toString().charAt(0)}${row[2].toString().charAt(0)}
+                                                        ${fn:escapeXml(row[1].toString().charAt(0))}${fn:escapeXml(row[2].toString().charAt(0))}
                                                     </div>
-                                                    <span class="fw-semibold small">${row[1]} ${row[2]}</span>
+                                                    <span class="fw-semibold small">${fn:escapeXml(row[1])} ${fn:escapeXml(row[2])}</span>
                                                 </div>
                                             </td>
-                                            <td class="small">${row[3]}</td>
+                                            <td class="small">${fn:escapeXml(row[3])}</td>
                                             <td class="small text-muted">
                                                 <c:choose>
                                                     <c:when test="${row[4] != null && row[4] != ''}">
-                                                        ${row[4]}
+                                                        ${fn:escapeXml(row[4])}
                                                     </c:when>
                                                     <c:otherwise>—</c:otherwise>
                                                 </c:choose>
